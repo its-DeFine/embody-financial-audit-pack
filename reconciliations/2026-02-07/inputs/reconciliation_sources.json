@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "chain": "arbitrum-one",
+  "chain_id": 42161,
+  "contracts": {
+    "lpt": "0x289ba1701c2f088cf0faf8b3705246331cb8a839",
+    "ticketbroker": "0xa8bb618b1520e284046f3dfc448851a1ff26e41b",
+    "usdc": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+    "weth": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1"
+  },
+  "conversion": {
+    "router": "0x2905d7e4d048d29954f81b02171dd313f457a4a4",
+    "treasury": "0x04e334ff13c71488094e24f4fab53a8fafe2f9bb"
+  },
+  "ticketbroker_event": {
+    "topic0": "0x8b87351a208c06e3ceee59d80725fd77a23b4129e1b51ca231fc89b40712649c"
+  },
+  "payout_buckets": [
+    {
+      "name": "phase1+2_ticket_eth",
+      "source": "ticketbroker_logs",
+      "sender": "0x8a8053c21696f27ed305a03bd1efc5d068d91d0e",
+      "from_block": 337000000,
+      "expected_record_count": 3716
+    },
+    {
+      "name": "manual_ticket_eth",
+      "source": "ticketbroker_receipts",
+      "sender": "0x0c7ca5da3b10fa345c5713c5a14479a3af65ac37",
+      "expected_record_count": 1,
+      "transactions": [
+        "0x21378158d6bf9602fbffa0c296ef509aa30c2718f5ac91c781af8d9afa78ee89"
+      ]
+    },
+    {
+      "name": "dec31_ticket_eth",
+      "source": "ticketbroker_receipts",
+      "sender": "0xf2f5fccddf50c9e86c1bb171c07041ff0c612f2d",
+      "expected_record_count": 16,
+      "transactions": [
+        "0x7f1fe966e79a4123309c1bc292a31e3f53a2bd4b60140eb26a8be34bd7f03281",
+        "0x4a6ec583e2eb6d96b55cf569df5c721728852993a6b86b7a025d05755d2bdfa2",
+        "0x7a5f0413c7791b67d6a36e12d5bf976001945b8a520cbb5a9cd7932861d39719"
+      ]
+    },
+    {
+      "name": "jan22_ticket_eth",
+      "source": "ticketbroker_receipts",
+      "sender": "0xf2f5fccddf50c9e86c1bb171c07041ff0c612f2d",
+      "expected_record_count": 11,
+      "transactions": [
+        "0xbe47de7eb060393386b9edfd8aec9e2f02ec0fe6931e2df7faa205bc700459bf",
+        "0x2ab0fb8b9009821c6173803e661376ce93db665d660a0b9fd5e9fd88ca68c463",
+        "0xbefc71900f41af96674643d1bf807f5d6bae7ba6eb5a20012b9da19b75fec868"
+      ]
+    },
+    {
+      "name": "phase3_transfer_eth",
+      "source": "native_transactions",
+      "sender": "0x0c7ca5da3b10fa345c5713c5a14479a3af65ac37",
+      "transactions_csv": "inputs/phase3_direct_eth_transfers_txhashes.csv",
+      "expected_record_count": 1248
+    }
+  ]
+}

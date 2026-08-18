@@ -9,4 +9,5 @@ This folder contains dated on-chain reconciliation packets. Each packet is gener
 - Included artifacts:
   - Legacy funding + conversions: `reconciliations/2026-02-07/legacy_funding_flows.csv`, `reconciliations/2026-02-07/lpt_conversions_onchain.csv`
   - USDC verification summary: `reconciliations/2026-02-07/usdc_verification_summary.json`
-  - Payout totals verification: `reconciliations/2026-02-07/verify_payout_totals.py`
+  - Deterministic reconciliation verification: `reconciliations/2026-02-07/verify_reconciliation.py`
+  - Payout verifier compatibility entry point: `reconciliations/2026-02-07/verify_payout_totals.py`

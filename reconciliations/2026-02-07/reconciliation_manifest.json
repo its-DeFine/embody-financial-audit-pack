@@ -1,0 +1,22 @@
+{
+  "files": {
+    "computed_totals.json": "527f7a7a53f9f468ad9010eed444d7dbc571f0277742fe1c02f18a7fb974124f",
+    "inputs/legacy_2025-11-05/eth_payouts_0x04e334ff13c71488094e24f4fab53a8fafe2f9bb.csv": "b6e907a46ed3c81f7e3c2b147b71f1cc16f22bb43295dc84d3a1951a9fe51ced",
+    "inputs/legacy_2025-11-05/lpt_conversion_transactions.json": "1c86ba4808112bb7add2e62f3a8f357c616f3c888514d75dde5efa6d411fae1f",
+    "inputs/legacy_2025-11-05/phase3_treasury_disbursements.json": "91ada00e232fb94014d780e5c38e6442ed18b4ca76307cdaad6af1d873b0cf07",
+    "inputs/legacy_2025-11-05/safe_wallet_eth_transfers.csv": "ddf6692e64d11618f066343b96c3794a943c92610215d431d9bf39cdc0887ba3",
+    "inputs/legacy_2025-11-05/safe_wallet_lpt_transfers.csv": "2e7f71cd3c594dc73ea36d9c8797b83f29272d3941590e7d14362877b085a2db",
+    "inputs/legacy_2025-11-05/testing_wallet_returns.csv": "3bb49b70494339ad7e56cbc46a147c983d856311a7754b03fdb56f078b93d5d6",
+    "inputs/phase3_direct_eth_transfers_txhashes.csv": "18407e3afe6d159ea644d36657dade2a05e835d713ac2cf55ac7037cb9020d16",
+    "inputs/reconciliation_sources.json": "d9ba17626416ec4def9d68532b6085915459d6dd341ed9278c7283fc04f4394a",
+    "legacy_funding_and_conversions_summary.json": "5e956d36b532b3b97f0bf42fbe3244daba5d50b29e7c1a8331a637f1ba6abddb",
+    "legacy_funding_flows.csv": "e6c2d768f3406886f7b81304e33fc5a868371b508e601913ca757d1b4ed92f64",
+    "lpt_conversions_onchain.csv": "192b822dd3756ae074023cc555b568f760c5a8ab6c35a4e46ad86c5711185c84",
+    "onchain_snapshot.json": "d5d939096cd99932b03a51df11c401d2f3ad3002e513fe94964db04443534190",
+    "usdc_verification_summary.json": "d5d6559dc1ba3b147818b9c44add0125e26358272b60f1b69db9d99e001db317",
+    "verification_summary.json": "1bf3dab9f7e455ea8a9979eff390dc3ad5cd499ac53a79a796f801d0862eb69f"
+  },
+  "headline_total_wei": "7121233416509247549",
+  "reconciliation": "2026-02-07",
+  "schema_version": 1
+}

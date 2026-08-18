@@ -40,33 +40,58 @@ The goal is to keep the work **auditable** without publishing a ready-made “po
 
 ## Headline Totals (Committed Snapshot)
 
-Snapshot totals are recorded in:
-- `computed_totals.json`
-
-And can be recomputed from chain via:
-- `verify_payout_totals.py`
+Snapshot totals are recorded in `computed_totals.json`. The deterministic verifier
+reproduces the five buckets and the `7.121233416509247549` ETH headline from chain
+evidence instead of accepting that file as authoritative.
 
 ## How To Verify
 
-### 1) ETH payout totals (TicketBroker + direct ETH transfers)
+### 1) Complete deterministic reconciliation
 
-Run:
+Run from the repository root:
 
 ```bash
-python3 reconciliations/2026-02-07/verify_payout_totals.py
+python3 reconciliations/2026-02-07/verify_reconciliation.py
 ```
 
-Notes:
-- This script calls Arbitrum RPC (`https://arb1.arbitrum.io/rpc`).
-- It validates TicketBroker payouts from on-chain logs.
-- For native ETH transfers (Phase 3 direct payouts), it verifies each tx listed in:
-  - `reconciliations/2026-02-07/inputs/phase3_direct_eth_transfers_txhashes.csv`
-  This list contains **tx hashes only** (no recipient table).
+`verify_payout_totals.py` remains as a compatibility entry point for the same workflow.
+The verifier:
 
-Output:
-- `reconciliations/2026-02-07/computed_totals.recomputed.json`
+- validates the SHA-256 inventory in `reconciliation_manifest.json` before making RPC calls;
+- pins all chain reads to block `429475568` and verifies its committed hash and timestamp;
+- scans TicketBroker logs and verifies every listed native-transfer transaction and receipt;
+- re-aggregates the recorded legacy funding and LPT conversion rows independently of their summary;
+- aggregates ETH, LPT, WETH, and USDC in integer base units, with no binary floating point;
+- writes deterministic JSON to stdout and to
+  `reconciliations/2026-02-07/verification_findings.recomputed.json`.
 
-### 2) Legacy funding flows + LPT conversions (on-chain)
+Set `ARBITRUM_RPC_URL` or pass `--rpc-url` to use another Arbitrum provider. A provider
+must expose historical logs, transactions, receipts, and block headers; archive state is
+not required. `--local-only` is available for quick artifact-integrity checks, but its
+`local_checks_passed` status deliberately does not claim that chain evidence was rerun.
+
+Exit codes are stable and machine-oriented:
+
+| Code | Meaning |
+| ---: | --- |
+| `0` | Requested checks passed |
+| `1` | Accounting or committed-input integrity mismatch |
+| `2` | RPC or required chain data unavailable |
+| `3` | Both mismatch and unavailable-data findings |
+| `4` | Verifier internal error |
+
+The JSON `findings[].category` field separately reports `accounting_mismatch`,
+`data_unavailable`, or `verifier_error`; transient RPC text and run timestamps are omitted
+so identical evidence produces byte-identical reports.
+
+Offline mutation and error-classification regression tests can be run with:
+
+```bash
+python3 -m unittest \
+  reconciliations/2026-02-07/test_verify_reconciliation.py
+```
+
+### 2) Legacy funding flows + LPT conversions (data generation)
 
 Run:
 

@@ -1,5 +1,11 @@
 {
+  "schema_version": 1,
+  "chain": "arbitrum-one",
+  "chain_id": 42161,
   "as_of_utc": "2026-02-07T05:18:29Z",
+  "block_number": 429475568,
+  "block_hash": "0x50e886f50fc854f0f51d7c2834d9ff52818c631035c3d57d8515bda55f8618ae",
+  "block_timestamp_utc": "2026-02-07T05:18:29Z",
   "rpc_url": "https://arbitrum-one.publicnode.com",
   "ticketbroker_sender_info": {
     "0x8a8053c21696f27ed305a03bd1efc5d068d91d0e": {
@@ -21,5 +27,12 @@
     "0x8a8053c21696f27ed305a03bd1efc5d068d91d0e": "5.3E-7",
     "0xa03113bab8d4ebe5695591f60011741233e8b82f": "0.052431262379670204",
     "0xf2f5fccddf50c9e86c1bb171c07041ff0c612f2d": "0.000049574123280001"
+  },
+  "wallet_balances_wei": {
+    "0x04e334ff13c71488094e24f4fab53a8fafe2f9bb": "1425869553552092145",
+    "0x0c7ca5da3b10fa345c5713c5a14479a3af65ac37": "7724857652366027",
+    "0x8a8053c21696f27ed305a03bd1efc5d068d91d0e": "530000000000",
+    "0xa03113bab8d4ebe5695591f60011741233e8b82f": "52431262379670204",
+    "0xf2f5fccddf50c9e86c1bb171c07041ff0c612f2d": "49574123280001"
   }
 }

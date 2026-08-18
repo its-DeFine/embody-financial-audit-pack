@@ -21,8 +21,12 @@ What this repo is not:
 
 - Report: `reconciliations/2026-02-07/report.md`
 - Totals (as-of 2026-02-07): `reconciliations/2026-02-07/computed_totals.json`
-- Verification scripts:
-  - TicketBroker + direct ETH payout totals: `reconciliations/2026-02-07/verify_payout_totals.py`
+- Deterministic verifier: `reconciliations/2026-02-07/verify_reconciliation.py`
+  - Recomputes all five ETH payout buckets at the pinned snapshot block.
+  - Re-aggregates the committed funding and LPT conversion rows with exact base-unit arithmetic.
+  - Emits `verification_findings.recomputed.json` and returns a categorized nonzero exit code on failure.
+- Compatibility entry point: `reconciliations/2026-02-07/verify_payout_totals.py`
+- Supporting data-generation scripts:
   - Legacy funding + LPT conversions: `reconciliations/2026-02-07/verify_legacy_funding_and_conversions.py`
   - USDC treasury flows: `reconciliations/2026-02-07/verify_usdc_treasury.py`
 
